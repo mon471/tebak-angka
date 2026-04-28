@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess Master</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #4facfe;
+      color: white;
+      cursor: pointer;
+    }
+
+    #hasil {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>🎮 Guess Master</h1>
+    <p>Tebak angka 1 - 10</p>
+
+    <input type="number" id="input">
+    <br>
+    <button onclick="cek()">Tebak</button>
+    <button onclick="resetGame()">Reset</button>
+
+    <p id="hasil"></p>
+  </div>
+
+  <script>
+    let angka = Math.floor(Math.random() * 10) + 1;
+
+    function cek() {
+      let input = document.getElementById("input").value;
+      let hasil = document.getElementById("hasil");
+
+      if (input == "") {
+        hasil.innerHTML = "⚠️ Masukkan angka dulu!";
+      } else if (input == angka) {
+        hasil.innerHTML = "🎉 BENAR!";
+      } else {
+        hasil.innerHTML = "❌ SALAH!";
+      }
+    }
+
+    function resetGame() {
+      angka = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("hasil").innerHTML = "";
+      document.getElementById("input").value = "";
+    }
+  </script>
+
+</body>
+</html>
